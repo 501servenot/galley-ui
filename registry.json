@@ -1,0 +1,371 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "galley",
+  "homepage": "https://promptgalley.store",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ascii-donut",
+      "type": "registry:component",
+      "title": "ASCII donut",
+      "description": "A torus drawn in characters, lit by a moving light.",
+      "files": [
+        {
+          "path": "components/ascii-donut/ascii-donut.tsx",
+          "type": "registry:component",
+          "target": "components/galley/ascii-donut.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ascii-rain",
+      "type": "registry:component",
+      "title": "ASCII rain",
+      "description": "Columns of glyphs that fall, fade, and never repeat in step.",
+      "files": [
+        {
+          "path": "components/ascii-rain/ascii-rain.tsx",
+          "type": "registry:component",
+          "target": "components/galley/ascii-rain.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scramble-text",
+      "type": "registry:component",
+      "title": "Scramble reveal",
+      "description": "A headline that decodes itself one character at a time.",
+      "files": [
+        {
+          "path": "components/scramble-text/scramble-text.tsx",
+          "type": "registry:component",
+          "target": "components/galley/scramble-text.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "terminal-typewriter",
+      "type": "registry:component",
+      "title": "Terminal typewriter",
+      "description": "Commands that type, pause, and answer like a real shell.",
+      "files": [
+        {
+          "path": "components/terminal-typewriter/terminal-typewriter.tsx",
+          "type": "registry:component",
+          "target": "components/galley/terminal-typewriter.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dot-globe",
+      "type": "registry:component",
+      "title": "Dot globe",
+      "description": "A sphere of points that turns, with the far side dimmed.",
+      "files": [
+        {
+          "path": "components/dot-globe/dot-globe.tsx",
+          "type": "registry:component",
+          "target": "components/galley/dot-globe.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "gradient-mesh",
+      "type": "registry:component",
+      "title": "Gradient mesh",
+      "description": "Soft color fields that drift under a grain layer.",
+      "files": [
+        {
+          "path": "components/gradient-mesh/gradient-mesh.tsx",
+          "type": "registry:component",
+          "target": "components/galley/gradient-mesh.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo-marquee",
+      "type": "registry:component",
+      "title": "Logo marquee",
+      "description": "An endless row that slows down when you point at it.",
+      "files": [
+        {
+          "path": "components/logo-marquee/logo-marquee.tsx",
+          "type": "registry:component",
+          "target": "components/galley/logo-marquee.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight card",
+      "description": "A week of bars that deepen as they rise, with a number that rolls to the hovered day.",
+      "files": [
+        {
+          "path": "components/spotlight-card/spotlight-card.tsx",
+          "type": "registry:component",
+          "target": "components/galley/spotlight-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flow-field",
+      "type": "registry:component",
+      "title": "Flow field",
+      "description": "Particles that trace a slowly changing current.",
+      "files": [
+        {
+          "path": "components/flow-field/flow-field.tsx",
+          "type": "registry:component",
+          "target": "components/galley/flow-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "edge-glow",
+      "type": "registry:component",
+      "title": "Edge glow",
+      "description": "A flowing rim of light around the screen, like a device assistant listening.",
+      "files": [
+        {
+          "path": "components/edge-glow/edge-glow.tsx",
+          "type": "registry:component",
+          "target": "components/galley/edge-glow.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pixel-deploy",
+      "type": "registry:component",
+      "title": "Pixel deploy",
+      "description": "A deploy card that breaks into a coloured pixel wave and settles into the live release.",
+      "files": [
+        {
+          "path": "components/pixel-deploy/pixel-deploy.tsx",
+          "type": "registry:component",
+          "target": "components/galley/pixel-deploy.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pixel-jelly",
+      "type": "registry:component",
+      "title": "Pixel jelly",
+      "description": "An assistant card with a long, leaning jellyfish of dithered pixels that glides on one surface with the copy.",
+      "files": [
+        {
+          "path": "components/pixel-jelly/pixel-jelly.tsx",
+          "type": "registry:component",
+          "target": "components/galley/pixel-jelly.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-idle",
+      "type": "registry:component",
+      "title": "Idle",
+      "description": "A quiet sphere of dots that turns slowly and breathes.",
+      "files": [
+        {
+          "path": "components/agent-idle/agent-idle.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-idle.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-working",
+      "type": "registry:component",
+      "title": "Working",
+      "description": "Two woven bands of dots cross a faint sphere, with bright markers running along them.",
+      "files": [
+        {
+          "path": "components/agent-working/agent-working.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-working.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-connecting",
+      "type": "registry:component",
+      "title": "Connecting",
+      "description": "A dotted cage with two small globes spinning on either side.",
+      "files": [
+        {
+          "path": "components/agent-connecting/agent-connecting.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-connecting.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-searching",
+      "type": "registry:component",
+      "title": "Searching",
+      "description": "A dotted globe with a bright meridian scanning around it.",
+      "files": [
+        {
+          "path": "components/agent-searching/agent-searching.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-searching.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-solving",
+      "type": "registry:component",
+      "title": "Solving",
+      "description": "A dotted sphere that scrambles like a puzzle, then solves itself.",
+      "files": [
+        {
+          "path": "components/agent-solving/agent-solving.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-solving.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-listening",
+      "type": "registry:component",
+      "title": "Listening",
+      "description": "Latitude rings of dots whose size ripples down the sphere.",
+      "files": [
+        {
+          "path": "components/agent-listening/agent-listening.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-listening.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "thinking-orbs",
+      "type": "registry:component",
+      "title": "Composing",
+      "description": "Curved stripes of dots packed across a turning sphere.",
+      "files": [
+        {
+          "path": "components/thinking-orbs/thinking-orbs.tsx",
+          "type": "registry:component",
+          "target": "components/galley/thinking-orbs.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-responding",
+      "type": "registry:component",
+      "title": "Responding",
+      "description": "Ribbons of dots that pulse around a sphere and shimmer.",
+      "files": [
+        {
+          "path": "components/agent-responding/agent-responding.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-responding.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-shaping",
+      "type": "registry:component",
+      "title": "Shaping",
+      "description": "Dots that ease from a circle to a triangle to a square.",
+      "files": [
+        {
+          "path": "components/agent-shaping/agent-shaping.tsx",
+          "type": "registry:component",
+          "target": "components/galley/agent-shaping.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flight-board",
+      "type": "registry:component",
+      "title": "Flight",
+      "description": "Two cities, a glowing track with the plane on it, and a live arrival countdown.",
+      "files": [
+        {
+          "path": "components/flight-board/flight-board.tsx",
+          "type": "registry:component",
+          "target": "components/galley/flight-board.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "city-line",
+      "type": "registry:component",
+      "title": "Line",
+      "description": "A lime-to-green track with the train between stops and the current stop lit.",
+      "files": [
+        {
+          "path": "components/city-line/city-line.tsx",
+          "type": "registry:component",
+          "target": "components/galley/city-line.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sun-timeline",
+      "type": "registry:component",
+      "title": "Sunset",
+      "description": "Three sky pills from now to dusk, with the sun walking towards sunset.",
+      "files": [
+        {
+          "path": "components/sun-timeline/sun-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/galley/sun-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "order-pickup",
+      "type": "registry:component",
+      "title": "Pickup",
+      "description": "A purple delivery track from store to door, the driver, and call and message buttons.",
+      "files": [
+        {
+          "path": "components/order-pickup/order-pickup.tsx",
+          "type": "registry:component",
+          "target": "components/galley/order-pickup.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "espresso-shot",
+      "type": "registry:component",
+      "title": "Shot",
+      "description": "An espresso timer whose bars light up orange second by second.",
+      "files": [
+        {
+          "path": "components/espresso-shot/espresso-shot.tsx",
+          "type": "registry:component",
+          "target": "components/galley/espresso-shot.tsx"
+        }
+      ]
+    }
+  ]
+}
