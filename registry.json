@@ -173,6 +173,20 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "mini-scene",
+      "type": "registry:component",
+      "title": "Mini scene",
+      "description": "Tiny looping UI scenes on a soft sky: copy, send, upload, like, search, toggle, notify, and play.",
+      "files": [
+        {
+          "path": "components/mini-scene/mini-scene.tsx",
+          "type": "registry:component",
+          "target": "components/galley/mini-scene.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-idle",
       "type": "registry:component",
       "title": "Idle",

@@ -11,8 +11,8 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="#install"><img alt="shadcn registry: @galley" src="https://img.shields.io/badge/shadcn%20registry-%40galley-111111?style=flat-square"></a>
-  <img alt="26 components" src="https://img.shields.io/badge/components-26-7747ff?style=flat-square">
-  <img alt="26 prompts" src="https://img.shields.io/badge/prompts-26-7747ff?style=flat-square">
+  <img alt="27 components" src="https://img.shields.io/badge/components-27-7747ff?style=flat-square">
+  <img alt="27 prompts" src="https://img.shields.io/badge/prompts-27-7747ff?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-111111?style=flat-square">
 </p>
@@ -29,7 +29,7 @@
   <a href="https://promptgalley.store/pricing"><b>Pro</b></a>
 </p>
 
-Galley UI is the free, open-source part of [Galley](https://promptgalley.store): **26 React components, each with the prompt that builds it.** Every component is one dependency-free `.tsx` file with its CSS inside, both themes, and a reduced-motion path. Install one with the shadcn CLI or copy the file. Every one has a live preview on [promptgalley.store](https://promptgalley.store/prompts).
+Galley UI is the free, open-source part of [Galley](https://promptgalley.store): **27 React components, each with the prompt that builds it.** Every component is one dependency-free `.tsx` file with its CSS inside, both themes, and a reduced-motion path. Install one with the shadcn CLI or copy the file. Every one has a live preview on [promptgalley.store](https://promptgalley.store/prompts).
 
 This repository is generated from the site, so the files here are exactly what the site's Code tab shows and what the CLI installs.
 
@@ -251,6 +251,12 @@ Requirements: React 19 and TypeScript. Next.js (App Router) or Vite. No Tailwind
 </picture></a>
 <br><a href="https://promptgalley.store/prompts/pixel-jelly"><b>Pixel jelly</b></a><br>
 <sub>An assistant card with a long, leaning jellyfish of dithered pixels that glides on one surface with the copy.</sub><br><sub><a href="components/pixel-jelly/pixel-jelly.tsx">Source</a> · <a href="prompts/pixel-jelly.md">Prompt</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+<br><a href="https://promptgalley.store/prompts/mini-scene"><b>Mini scene</b></a><br>
+<sub>Tiny looping UI scenes on a soft sky: copy, send, upload, like, search, toggle, notify, and play.</sub><br><sub><a href="components/mini-scene/mini-scene.tsx">Source</a> · <a href="prompts/mini-scene.md">Prompt</a></sub>
 </td>
 </tr>
 </table>
