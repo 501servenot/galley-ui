@@ -1,5 +1,5 @@
 "use client";
-import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* ---- kit: tokens ---- */
 /** Shared design tokens for Agent and dashboard components. See docs/design-system.md. */
@@ -207,8 +207,6 @@ const BLUR = 4.5;
  * late in the wave, so the end is quick and clean but still a fade, never a cut.
  */
 const TAIL: [number, number] = [0.95, 1.45];
-/** Seconds of holding for the fill to sweep the whole button. */
-const FILL = 1.2;
 
 type Look = { card: string; panel: string; ink: string; line: string; go: string; goInk: string; quiet: string; quietInk: string };
 
@@ -377,10 +375,9 @@ uniform float uPush;
 uniform float uColour;
 uniform float uEdge;
 uniform float uSettle;
-uniform float uFill;
-uniform float uFillFade;
 uniform vec2 uSquash;
-uniform vec2 uShake;
+uniform float uLean;
+uniform float uLens;
 uniform float uTime;
 uniform vec3 uCard;
 uniform int uCount;
@@ -410,9 +407,10 @@ vec3 hue(float at, vec2 cell) {
 
 vec3 screen(bool arriving, vec2 at, float soft) {
   vec2 uv = clamp(at, vec2(0.5), uSize - 0.5) / uSize;
+  float outside = max(max(-at.x, at.x - uSize.x), max(-at.y, at.y - uSize.y));
   vec3 sharp = arriving ? texture2D(uTo, uv).rgb : texture2D(uFrom, uv).rgb;
   vec3 blurred = arriving ? texture2D(uToSoft, uv).rgb : texture2D(uFromSoft, uv).rgb;
-  return mix(sharp, blurred, soft);
+  return mix(mix(sharp, blurred, soft), uCard, smoothstep(0.0, 6.0, outside));
 }
 
 // Signed distance to a capsule centred at c: half straight length w, end radius r.
@@ -430,6 +428,22 @@ float insideEdge(vec2 p) {
 float toButton(vec2 x) {
   vec2 k = x - uKey.xy;
   return length(vec2(max(abs(k.x) - uKey.w, 0.0), k.y)) - uKey.z;
+}
+
+// The screen's content, not the card, leans towards the button: a point is read from farther
+// out along the line from the button, so what is near it gathers in and what is far barely moves.
+// The top of the screen also narrows a little, as if the page tipped towards the button. Ahead of
+// the wave front the content is refracted outwards, like light through the edge of a lens.
+vec2 warp(vec2 x, float front, vec2 normal) {
+  vec2 k = x - uKey.xy;
+  vec2 dir = k - vec2(clamp(k.x, -uKey.w, uKey.w), 0.0);
+  float d = length(dir);
+  float well = exp(-d / 150.0);
+  vec2 at = x + dir * uLean * 0.26 * well;
+  float top = 1.0 - clamp(x.y / uSize.y, 0.0, 1.0);
+  at.x = uSize.x * 0.5 + (at.x - uSize.x * 0.5) * (1.0 + uLean * 0.06 * top);
+  float lens = front > 0.0 ? (front / 26.0) * exp(-pow(front / 46.0, 2.0)) : 0.0;
+  return at - normal * lens * uLens * 16.0;
 }
 
 void main() {
@@ -459,9 +473,9 @@ void main() {
   // Two reads blended by weight, not switched: the sharp screen at this point, and the cell's
   // single pixel. Blur rises with the weight, so the two never show as a double image.
   float blocky = smoothstep(0.0, 0.55, grid);
-  vec3 sharp = screen(arriving, p - shift * blocky, soft);
-  vec3 pixel = screen(arriving, centre - shift, soft);
-  vec3 ghost = screen(arriving, centre - shift * 0.78 + normal * 3.0 * grid, soft);
+  vec3 sharp = screen(arriving, warp(p, front, normal) - shift * blocky, soft);
+  vec3 pixel = screen(arriving, warp(centre, front, normal) - shift, soft);
+  vec3 ghost = screen(arriving, warp(centre, front, normal) - shift * 0.78 + normal * 3.0 * grid, soft);
   pixel = mix(pixel, ghost, 0.45 * grid);
   vec3 colour = mix(sharp, pixel, blocky);
 
@@ -489,42 +503,20 @@ void main() {
     colour = mix(colour, hue(around / 6.2831853 + uTime * 0.1, cell), 0.85);
   }
 
-  // The pressed button. It is redrawn here as a squashed copy of itself (scaled about its centre,
-  // flatter than it is narrower) with a faint tremble, so the card round it never stretches: the
-  // strip the button gives up shows plain card. Edges are antialiased against the squashed shape.
+  // The pressed button: briefly squashed about its centre (flatter than it is narrower) on click,
+  // so the card round it never stretches and the strip it gives up shows plain card.
   vec2 scale = uSquash;
-  bool pressed = abs(scale.x - 1.0) + abs(scale.y - 1.0) + abs(uShake.x) + abs(uShake.y) > 0.0004;
-  if (pressed || uFill > 0.001 || uFillFade > 0.001) {
-    vec2 at = uKey.xy + uShake;
+  bool pressed = abs(scale.x - 1.0) + abs(scale.y - 1.0) > 0.0004;
+  if (pressed) {
+    vec2 at = uKey.xy;
     float r = uKey.z * scale.y;
     float w = (uKey.w + uKey.z) * scale.x - r;
     float shape = capsule(p, at, w, r);
-    // Where this point sits on the unsquashed button, for reading its pixels and its fill.
     vec2 src = uKey.xy + (p - at) / scale;
     float around = min(shape, toButton(p));
     if (around < 1.5) {
       float cover = 1.0 - smoothstep(-0.6, 0.6, shape);
       vec3 button = screen(arriving, src, soft);
-
-      // Hold to fill: pixel cells sweep through the button from left to right as far as the hold
-      // has charged, inset from the rim. The cells ride the squash with the button.
-      vec2 fcell = floor(src / uPitch);
-      float span = 2.0 * (uKey.w + uKey.z);
-      float along = (src.x - (uKey.x - uKey.w - uKey.z)) / span;
-      float th = order(fcell);
-      float edge = uFill * 1.04 - along + (th - 0.5) * 0.05;
-      float filled = (edge > 0.0 ? 1.0 : 0.0) * step(th, uFillFade);
-      if (filled > 0.0) {
-        float inset = 1.0 - smoothstep(-3.0, -1.6, shape);
-        vec2 flocal = abs(fract(src / uPitch) - 0.5);
-        float flit = step(max(flocal.x, flocal.y), 0.5 - 0.4 / uPitch);
-        float fresh = 1.0 - smoothstep(0.0, 0.12, edge);
-        float shimmer = 0.82 + 0.18 * sin(uTime * 7.0 + along * 18.0 + noise(fcell) * 6.2831853);
-        vec3 c = hue(along * 0.9 + uTime * 0.08 + noise(fcell) * 0.12, fcell);
-        c = mix(c * shimmer, vec3(1.0), 0.45 * fresh);
-        // Gaps between cells take a deep shade of the cell, so the label under the fill never shows through.
-        button = mix(button, flit > 0.5 ? c : c * 0.28, inset);
-      }
       vec3 pressedColour = mix(uCard, button, cover);
       // During the wave the pixel treatment wins, so the two never fight near the button.
       colour = mix(pressedColour, colour, smoothstep(0.0, 0.4, grid));
@@ -555,17 +547,13 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-/** Everything one frame needs. `wave` is seconds since release, or null when no wave is running. */
+/** Everything one frame needs. `wave` is seconds since launch, or null when no wave is running. */
 export type FrameState = {
   wave: number | null;
-  /** How far the fill has swept through the button, 0 to 1. */
-  fill: number;
-  /** 1 while the fill shows; eases to 0 to dissolve it cell by cell. */
-  fillFade: number;
   /** Button scale, x and y. Below 1 is squashed; above 1 is the rebound. */
   squash: [number, number];
-  /** Button tremble in px. */
-  shake: [number, number];
+  /** How far the content leans in towards the button on launch before breathing back out. */
+  lean: number;
 };
 
 type Engine = {
@@ -668,10 +656,10 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
       gl.uniform1f(u("uPush"), on ? smooth(0, 0.06, w) * (1 - smooth(0.45, 1.4, w)) * (1 + 0.5 * ring(w, 13, 3)) : 0);
       gl.uniform1f(u("uColour"), on ? smooth(0, 0.1, w) * (1 - smooth(TAIL[0] - 0.15, TAIL[1] - 0.15, w)) : 0);
       gl.uniform1f(u("uEdge"), on ? 0.85 * smooth(0.12, 0.45, w) * (1 - smooth(TAIL[0] - 0.2, TAIL[1] - 0.2, w)) : 0);
-      gl.uniform1f(u("uFill"), f.fill);
-      gl.uniform1f(u("uFillFade"), f.fillFade);
       gl.uniform2f(u("uSquash"), f.squash[0], f.squash[1]);
-      gl.uniform2f(u("uShake"), f.shake[0], f.shake[1]);
+      gl.uniform1f(u("uLean"), f.lean);
+      // The lens rides the front for the first part of the wave and fades as it settles.
+      gl.uniform1f(u("uLens"), on ? smooth(0, 0.08, w) * (1 - smooth(0.5, 1.5, w)) : 0);
       gl.uniform1f(u("uTime"), performance.now() / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
@@ -693,76 +681,41 @@ function spring(s: Spring, target: number, stiffness: number, damping: number, d
   s.x += s.v * dt;
 }
 
-type Mode = "idle" | "charge" | "wave";
+type Mode = "idle" | "wave";
 
-/** The hold, fill, spring, and wave clock for one card, and the frame loop that draws from them. */
+/** The spring and wave clock for one card, and the frame loop that draws from them. */
 function createDriver() {
   const d = {
     mode: "idle" as Mode,
-    fill: 0,
-    /** Set the first frame the fill reaches the end; the tremble and launch key off it. */
-    fullAt: -1,
-    releasedAt: -1,
-    launchedAt: -1,
     waveAt: 0,
     card: { x: 0, v: 0 } as Spring,
     press: { x: 0, v: 0 } as Spring,
-    shake: [0, 0] as [number, number],
-    shakeAt: 0,
+    lean: { x: 0, v: 0 } as Spring,
     raf: 0,
     last: 0,
-    handledAt: -1,
     engine: null as Engine | null,
     el: null as HTMLDivElement | null,
     finish: () => {},
-    /** Called once when a full hold is released: moves to the next screen. */
-    fire: () => {},
   };
 
   const state = (now: number): FrameState => {
-    let fillFade = 1;
-    if (d.launchedAt > 0) fillFade = 1 - smooth(0, 0.45, (now - d.launchedAt) / 1000);
     const depth = d.press.x;
     return {
       wave: d.mode === "wave" ? (now - d.waveAt) / 1000 : null,
-      fill: d.fill,
-      fillFade: d.fill > 0 || d.launchedAt > 0 ? fillFade : 0,
       // Squashed much more in height than in width, like a soft key being pressed.
       squash: [1 - 0.022 * depth, 1 - 0.11 * depth],
-      shake: d.shake,
+      lean: d.lean.x,
     };
   };
 
   const tick = (now: number) => {
     const dt = Math.min(0.033, Math.max(0.001, (now - d.last) / 1000));
     d.last = now;
-    if (d.mode === "charge") {
-      // The fill follows the hold: it sweeps at a steady rate, so how long you press is how far it gets.
-      d.fill = Math.min(1, d.fill + dt / FILL);
-      if (d.fill >= 1 && d.fullAt < 0) d.fullAt = now;
-    } else if (d.launchedAt < 0 && d.fill > 0) {
-      // Let go early: the fill drains back to the left, faster than it filled. Nothing launches.
-      d.fill = Math.max(0, d.fill - dt / (FILL * 0.35));
-    }
     spring(d.card, 0, 300, 8.5, dt);
-    // Held: the press settles in firmly, deepening as the fill grows. Released: a loose spring that
-    // pops past rest and wobbles.
-    if (d.mode === "charge") spring(d.press, 0.45 + 0.55 * d.fill, 420, 34, dt);
-    else spring(d.press, 0, 620, 12, dt);
-    // Full and still held: the button trembles by a few tenths of a pixel, re-picked 30 times a second.
-    if (d.mode === "charge" && d.fullAt > 0) {
-      if (now - d.shakeAt > 33) {
-        const amount = 0.35 * smooth(0, 0.25, (now - d.fullAt) / 1000);
-        d.shake = [(Math.random() * 2 - 1) * amount, (Math.random() * 2 - 1) * amount * 0.6];
-        d.shakeAt = now;
-      }
-    } else d.shake = [0, 0];
+    spring(d.press, 0, 620, 12, dt);
+    spring(d.lean, 0, 150, 9, dt);
 
     const f = state(now);
-    if (d.launchedAt > 0 && (now - d.launchedAt) / 1000 > 0.45) {
-      d.launchedAt = -1;
-      d.fill = 0;
-    }
     if (f.wave !== null && f.wave >= TAIL[1] + 0.03) {
       d.finish();
       f.wave = null;
@@ -778,12 +731,12 @@ function createDriver() {
 
     const moving =
       d.mode !== "idle" ||
-      d.fill > 0 ||
-      d.launchedAt > 0 ||
       Math.abs(d.card.x) > 0.0005 ||
       Math.abs(d.card.v) > 0.005 ||
       Math.abs(d.press.x) > 0.001 ||
-      Math.abs(d.press.v) > 0.01;
+      Math.abs(d.press.v) > 0.01 ||
+      Math.abs(d.lean.x) > 0.001 ||
+      Math.abs(d.lean.v) > 0.01;
     if (moving) {
       d.raf = requestAnimationFrame(tick);
       return;
@@ -791,7 +744,7 @@ function createDriver() {
     d.raf = 0;
     d.card = { x: 0, v: 0 };
     d.press = { x: 0, v: 0 };
-    d.fullAt = -1;
+    d.lean = { x: 0, v: 0 };
     d.engine?.frame(state(now));
     if (d.el) d.el.style.transform = "";
   };
@@ -802,30 +755,15 @@ function createDriver() {
     d.raf = requestAnimationFrame(tick);
   };
 
-  const press = () => {
-    if (d.mode !== "idle" || d.launchedAt > 0) return;
-    d.mode = "charge";
-    d.fullAt = d.fill >= 1 ? performance.now() : -1;
+  const launch = () => {
+    d.press.x = 0.55;
+    d.press.v = 4;
+    d.card.v += 6;
+    d.lean.v += 7;
     wake();
   };
 
-  /** Ends a hold. Returns true when the fill was full, so the caller deploys. */
-  const release = () => {
-    if (d.mode !== "charge") return false;
-    d.mode = "idle";
-    d.releasedAt = performance.now();
-    const full = d.fullAt > 0;
-    d.fullAt = -1;
-    if (full) {
-      d.launchedAt = d.releasedAt;
-      d.card.v += 6;
-      d.fire();
-    }
-    wake();
-    return full;
-  };
-
-  return { d, state, wake, press, release };
+  return { d, state, wake, launch };
 }
 
 export function PixelDeploy({
@@ -941,53 +879,14 @@ export function PixelDeploy({
     if (index === undefined) setInternal(next);
   };
 
-  // Releasing a full hold is what deploys. A short hold only fills part way and drains back.
-  driver().d.fire = advance;
-
-  const startCharge = () => {
-    if (busy) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    driver().press();
-  };
-
-  const release = (cancel: boolean) => {
-    const d = driver().d;
-    // Only a real hold swallows the click that follows; otherwise the click itself deploys.
-    if (d.mode === "charge") d.handledAt = performance.now();
-    if (cancel) {
-      // Pointer lost or focus left: never deploy, just drain the fill.
-      if (d.mode === "charge") {
-        d.mode = "idle";
-        d.fullAt = -1;
-        driver().wake();
-      }
+  // One click deploys immediately: kick the button/card springs and launch the wave right away.
+  const deploy = () => {
+    if (busy || driver().d.mode !== "idle") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !driver().d.engine) {
+      advance();
       return;
     }
-    driver().release();
-  };
-
-  const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    startCharge();
-  };
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-      event.preventDefault();
-      startCharge();
-    }
-  };
-  const onKeyUp = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      release(false);
-    }
-  };
-  // A plain click with no hold behind it (assistive tech, or reduced motion) deploys straight away.
-  const onClick = () => {
-    const d = driver().d;
-    if (busy || performance.now() - d.handledAt < 500 || d.mode !== "idle") return;
-    d.handledAt = performance.now();
+    driver().launch();
     advance();
   };
 
@@ -1000,13 +899,7 @@ export function PixelDeploy({
       <button
         type="button"
         className="pxd-go"
-        onPointerDown={onPointerDown}
-        onPointerUp={() => release(false)}
-        onPointerCancel={() => release(true)}
-        onKeyDown={onKeyDown}
-        onKeyUp={onKeyUp}
-        onBlur={() => release(true)}
-        onClick={onClick}
+        onClick={deploy}
         aria-disabled={busy}
         data-done={current.done ?? false}
       >
@@ -1034,7 +927,7 @@ export function PixelDeploy({
           position: absolute; left: 16px; right: 16px; bottom: 16px; height: 40px;
           border: 0; border-radius: 20px; padding: 0; cursor: pointer;
           background: transparent; color: transparent; font: 500 13px ${FONT};
-          touch-action: none; user-select: none; -webkit-user-select: none;
+          touch-action: manipulation; user-select: none; -webkit-user-select: none;
         }
         .pxd-go:focus-visible { outline: 2px solid #8b6df2; outline-offset: 2px; }
         .pxd-go[aria-disabled="true"] { cursor: default; background: transparent; }

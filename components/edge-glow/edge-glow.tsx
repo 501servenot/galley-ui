@@ -95,6 +95,12 @@ export type EdgeGlowProps = {
   waveDuration?: number;
   /** How springy the wave is, 0 to 1: how far its front overshoots and bounces back before it settles. */
   bounce?: number;
+  /**
+   * How much the screen content wobbles like jelly when the glow turns on or off, 0 to 1. Only the
+   * content deforms (squashed, then stretched up from the bottom edge, keeping its volume); the frame
+   * and anything around it stay still.
+   */
+  jelly?: number;
   /** Classes for the frame. Its border radius is read from CSS, so the glow follows rounded corners. */
   className?: string;
   /** The screen content the glow sits on top of. */
@@ -264,10 +270,12 @@ export function EdgeGlow({
   wave = true,
   waveDuration = 1.5,
   bounce = 0.6,
+  jelly = 1,
   className = "absolute inset-0",
   children,
 }: EdgeGlowProps) {
   const frame = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { active: onScreen } = useEffectActive(frame);
   const reduced = useReducedMotion();
@@ -277,6 +285,10 @@ export function EdgeGlow({
     live.current = { active, speed, thickness, wave, waveDuration, bounce, onScreen, reduced };
   });
   const timing = useRef({ clock: 3, onAt: active ? -10 : -1, offAt: active ? -1 : -10, level: active ? 1 : 0 });
+  // The content's jelly spring (after Pixel deploy's card): x > 0 stretches it up and thins it, x < 0
+  // squashes it down and widens it.
+  const wobble = useRef({ x: 0, v: 0 });
+  const prevActive = useRef(active);
   const wake = useRef<() => void>(() => {});
   const colorKey = colors.slice(0, MAX_COLORS).join(",");
 
@@ -284,7 +296,23 @@ export function EdgeGlow({
     const now = performance.now() / 1000;
     if (active) timing.current.onAt = now;
     else timing.current.offAt = now;
+    // A tap on a soft key: turning on presses the content down, then lets it spring up past rest and
+    // wobble out as the wave rises; turning off gives a smaller, softer settle. Only a real change kicks it.
+    const amount = Math.min(1, Math.max(0, jelly));
+    const changed = prevActive.current !== active;
+    prevActive.current = active;
+    if (changed && amount > 0 && !reduced) {
+      const w = wobble.current;
+      if (active) {
+        w.x = -0.38 * amount;
+        w.v = 9 * amount;
+      } else {
+        w.v -= 3.5 * amount;
+      }
+    }
     wake.current();
+    // Only a change of `active` kicks the spring.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
   useEffect(() => {
@@ -384,6 +412,28 @@ export function EdgeGlow({
         if (k >= 1) t.level = 0;
       }
 
+      // Jelly: one underdamped spring, k 300 and damping 8.5 as on Pixel deploy's card, scaled about
+      // the bottom centre (where the wave starts) so width trades against height and the volume holds.
+      const w = wobble.current;
+      const box2 = content.current;
+      let wobbling = false;
+      if (box2) {
+        if (dt > 0) {
+          w.v += (-300 * w.x - 8.5 * w.v) * dt;
+          w.x += w.v * dt;
+        }
+        wobbling = Math.abs(w.x) > 0.0006 || Math.abs(w.v) > 0.006;
+        if (wobbling) {
+          const sx = 1 - 0.035 * w.x;
+          const sy = 1 + 0.055 * w.x;
+          box2.style.transform = `scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        } else {
+          w.x = 0;
+          w.v = 0;
+          box2.style.transform = "";
+        }
+      }
+
       gl.uniform1f(u.time, t.clock);
       gl.uniform1f(u.front, front);
       gl.uniform1f(u.band, band);
@@ -397,7 +447,7 @@ export function EdgeGlow({
       const waveRunning = on && waving && !still && now - t.onAt < duration * 1.6;
       const appearing = on && (still || !waving) && now - t.onAt < 0.4;
       const flowing = on && visible && !still && rate > 0;
-      return fading || waveRunning || appearing || flowing;
+      return fading || waveRunning || appearing || flowing || wobbling;
     };
 
     const loop = (nowMs: number) => {
@@ -431,7 +481,9 @@ export function EdgeGlow({
 
   return (
     <div ref={frame} className={`${className} overflow-hidden`}>
-      <div className="absolute inset-0">{children}</div>
+      <div ref={content} className="absolute inset-0 origin-bottom will-change-transform">
+        {children}
+      </div>
       <canvas
         ref={canvas}
         aria-hidden

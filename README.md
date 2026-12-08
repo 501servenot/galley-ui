@@ -11,8 +11,8 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
   <a href="#install"><img alt="shadcn registry: @galley" src="https://img.shields.io/badge/shadcn%20registry-%40galley-111111?style=flat-square"></a>
-  <img alt="27 components" src="https://img.shields.io/badge/components-27-7747ff?style=flat-square">
-  <img alt="27 prompts" src="https://img.shields.io/badge/prompts-27-7747ff?style=flat-square">
+  <img alt="23 components" src="https://img.shields.io/badge/components-23-7747ff?style=flat-square">
+  <img alt="23 prompts" src="https://img.shields.io/badge/prompts-23-7747ff?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-111111?style=flat-square">
 </p>
@@ -29,7 +29,7 @@
   <a href="https://promptgalley.store/pricing"><b>Pro</b></a>
 </p>
 
-Galley UI is the free, open-source part of [Galley](https://promptgalley.store): **27 React components, each with the prompt that builds it.** Every component is one dependency-free `.tsx` file with its CSS inside, both themes, and a reduced-motion path. Install one with the shadcn CLI or copy the file. Every one has a live preview on [promptgalley.store](https://promptgalley.store/prompts).
+Galley UI is the free, open-source part of [Galley](https://promptgalley.store): **23 React components, each with the prompt that builds it.** Every component is one dependency-free `.tsx` file with its CSS inside, both themes, and a reduced-motion path. Install one with the shadcn CLI or copy the file. Every one has a live preview on [promptgalley.store](https://promptgalley.store/prompts).
 
 This repository is generated from the site, so the files here are exactly what the site's Code tab shows and what the CLI installs.
 
@@ -86,10 +86,10 @@ Recorded live from [promptgalley.store](https://promptgalley.store/prompts). Ite
 <td width="50%" valign="top">
 <a href="https://promptgalley.store/prompts/dot-globe"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/dot-globe-dark.webp">
-<img alt="Dot globe: A sphere of points that turns, with the far side dimmed." src="./.github/assets/showcase/dot-globe-light.webp" width="100%">
+<img alt="Dot globe: A draggable 3D globe of land dots in one colour, with marker capsules and flight-path routes." src="./.github/assets/showcase/dot-globe-light.webp" width="100%">
 </picture></a>
 <br><a href="https://promptgalley.store/prompts/dot-globe"><b>Dot globe</b></a><br>
-<sub>A sphere of points that turns, with the far side dimmed.</sub><br><sub><a href="components/dot-globe/dot-globe.tsx">Source</a> · <a href="prompts/dot-globe.md">Prompt</a></sub>
+<sub>A draggable 3D globe of land dots in one colour, with marker capsules and flight-path routes.</sub><br><sub><a href="components/dot-globe/dot-globe.tsx">Source</a> · <a href="prompts/dot-globe.md">Prompt</a></sub>
 </td>
 </tr>
 <tr>
@@ -131,7 +131,7 @@ Or register the namespace once in `components.json` and add components by name:
 ```
 
 ```bash
-npx shadcn@latest add @galley/gradient-mesh @galley/flight-board
+npx shadcn@latest add @galley/gradient-mesh @galley/dot-globe
 ```
 
 Files land in `components/galley/`. Or copy a file from `components/<name>/` by hand; there is nothing else to set up.
@@ -258,6 +258,10 @@ Requirements: React 19 and TypeScript. Next.js (App Router) or Vite. No Tailwind
 <br><a href="https://promptgalley.store/prompts/mini-scene"><b>Mini scene</b></a><br>
 <sub>Tiny looping UI scenes on a soft sky: copy, send, upload, like, search, toggle, notify, and play.</sub><br><sub><a href="components/mini-scene/mini-scene.tsx">Source</a> · <a href="prompts/mini-scene.md">Prompt</a></sub>
 </td>
+<td width="33%" valign="top">
+<br><a href="https://promptgalley.store/prompts/liquid-button"><b>Liquid button</b></a><br>
+<sub>A WebGL2 liquid glass button: clear glass refracts the backdrop at its bezel, tinted glass takes your colour, and an async action pulls a floating glass droplet into the body.</sub><br><sub><a href="components/liquid-button/liquid-button.tsx">Source</a> · <a href="prompts/liquid-button.md">Prompt</a></sub>
+</td>
 </tr>
 </table>
 
@@ -268,10 +272,10 @@ Requirements: React 19 and TypeScript. Next.js (App Router) or Vite. No Tailwind
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/dot-globe"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/dot-globe-dark.webp">
-<img alt="Dot globe: A sphere of points that turns, with the far side dimmed." src="./.github/assets/thumbs/dot-globe-light.webp" width="100%">
+<img alt="Dot globe: A draggable 3D globe of land dots in one colour, with marker capsules and flight-path routes." src="./.github/assets/thumbs/dot-globe-light.webp" width="100%">
 </picture></a>
 <br><a href="https://promptgalley.store/prompts/dot-globe"><b>Dot globe</b></a><br>
-<sub>A sphere of points that turns, with the far side dimmed.</sub><br><sub><a href="components/dot-globe/dot-globe.tsx">Source</a> · <a href="prompts/dot-globe.md">Prompt</a></sub>
+<sub>A draggable 3D globe of land dots in one colour, with marker capsules and flight-path routes.</sub><br><sub><a href="components/dot-globe/dot-globe.tsx">Source</a> · <a href="prompts/dot-globe.md">Prompt</a></sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/flow-field"><picture>
@@ -369,7 +373,9 @@ One component, `thinking-orbs`, with a different default `state` for each.
 </tr>
 </table>
 
-### Widgets
+## Galley Pro
+
+The interactive widgets and Agent interfaces are part of [Galley Pro](https://promptgalley.store/pricing): drop-in widgets and full components for assistants and the systems they run on, with the prompt and source of each, installed with the same CLI and a personal token.
 
 <table>
 <tr>
@@ -378,24 +384,24 @@ One component, `thinking-orbs`, with a different default `state` for each.
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/flight-board-dark.webp">
 <img alt="Flight: Two cities, a glowing track with the plane on it, and a live arrival countdown." src="./.github/assets/thumbs/flight-board-light.webp" width="100%">
 </picture></a>
-<br><a href="https://promptgalley.store/prompts/widgets/flight-board"><b>Flight</b></a><br>
-<sub>Two cities, a glowing track with the plane on it, and a live arrival countdown.</sub><br><sub><a href="components/flight-board/flight-board.tsx">Source</a> · <a href="prompts/flight-board.md">Prompt</a></sub>
+<br><a href="https://promptgalley.store/prompts/widgets/flight-board"><b>Flight</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
+<sub>Two cities, a glowing track with the plane on it, and a live arrival countdown.</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/city-line"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/city-line-dark.webp">
 <img alt="Line: A lime-to-green track with the train between stops and the current stop lit." src="./.github/assets/thumbs/city-line-light.webp" width="100%">
 </picture></a>
-<br><a href="https://promptgalley.store/prompts/widgets/city-line"><b>Line</b></a><br>
-<sub>A lime-to-green track with the train between stops and the current stop lit.</sub><br><sub><a href="components/city-line/city-line.tsx">Source</a> · <a href="prompts/city-line.md">Prompt</a></sub>
+<br><a href="https://promptgalley.store/prompts/widgets/city-line"><b>Line</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
+<sub>A lime-to-green track with the train between stops and the current stop lit.</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/sun-timeline"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/sun-timeline-dark.webp">
 <img alt="Sunset: Three sky pills from now to dusk, with the sun walking towards sunset." src="./.github/assets/thumbs/sun-timeline-light.webp" width="100%">
 </picture></a>
-<br><a href="https://promptgalley.store/prompts/widgets/sun-timeline"><b>Sunset</b></a><br>
-<sub>Three sky pills from now to dusk, with the sun walking towards sunset.</sub><br><sub><a href="components/sun-timeline/sun-timeline.tsx">Source</a> · <a href="prompts/sun-timeline.md">Prompt</a></sub>
+<br><a href="https://promptgalley.store/prompts/widgets/sun-timeline"><b>Sunset</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
+<sub>Three sky pills from now to dusk, with the sun walking towards sunset.</sub>
 </td>
 </tr>
 <tr>
@@ -404,26 +410,17 @@ One component, `thinking-orbs`, with a different default `state` for each.
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/order-pickup-dark.webp">
 <img alt="Pickup: A purple delivery track from store to door, the driver, and call and message buttons." src="./.github/assets/thumbs/order-pickup-light.webp" width="100%">
 </picture></a>
-<br><a href="https://promptgalley.store/prompts/widgets/order-pickup"><b>Pickup</b></a><br>
-<sub>A purple delivery track from store to door, the driver, and call and message buttons.</sub><br><sub><a href="components/order-pickup/order-pickup.tsx">Source</a> · <a href="prompts/order-pickup.md">Prompt</a></sub>
+<br><a href="https://promptgalley.store/prompts/widgets/order-pickup"><b>Pickup</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
+<sub>A purple delivery track from store to door, the driver, and call and message buttons.</sub>
 </td>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/espresso-shot"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/espresso-shot-dark.webp">
 <img alt="Shot: An espresso timer whose bars light up orange second by second." src="./.github/assets/thumbs/espresso-shot-light.webp" width="100%">
 </picture></a>
-<br><a href="https://promptgalley.store/prompts/widgets/espresso-shot"><b>Shot</b></a><br>
-<sub>An espresso timer whose bars light up orange second by second.</sub><br><sub><a href="components/espresso-shot/espresso-shot.tsx">Source</a> · <a href="prompts/espresso-shot.md">Prompt</a></sub>
+<br><a href="https://promptgalley.store/prompts/widgets/espresso-shot"><b>Shot</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
+<sub>An espresso timer whose bars light up orange second by second.</sub>
 </td>
-</tr>
-</table>
-
-## Galley Pro
-
-The Agent interfaces are part of [Galley Pro](https://promptgalley.store/pricing): full components for assistants and the systems they run on, with the prompt and source of each, installed with the same CLI and a personal token.
-
-<table>
-<tr>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/uptime-panel"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/uptime-panel-dark.webp">
@@ -432,6 +429,8 @@ The Agent interfaces are part of [Galley Pro](https://promptgalley.store/pricing
 <br><a href="https://promptgalley.store/prompts/widgets/uptime-panel"><b>Uptime</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
 <sub>A 90-day status panel: a bar per day per service, a detail card on hover, and a response-time chart for the selected service.</sub>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/model-picker"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/model-picker-dark.webp">
@@ -448,8 +447,6 @@ The Agent interfaces are part of [Galley Pro](https://promptgalley.store/pricing
 <br><a href="https://promptgalley.store/prompts/widgets/llm-rank"><b>LLM rank</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
 <sub>A model leaderboard: rank by one benchmark, plot two, or turn three in a 3D box, with every model gliding between the views.</sub>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/agent-team"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/agent-team-dark.webp">
@@ -458,6 +455,8 @@ The Agent interfaces are part of [Galley Pro](https://promptgalley.store/pricing
 <br><a href="https://promptgalley.store/prompts/widgets/agent-team"><b>Agent team</b></a> <sup><a href="https://promptgalley.store/pricing">Pro</a></sup><br>
 <sub>A multi-agent run as a live flow: who does what, what they hand each other, and how the work moves to a merged result.</sub>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="https://promptgalley.store/prompts/widgets/context-panel"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/thumbs/context-panel-dark.webp">

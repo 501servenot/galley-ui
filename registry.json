@@ -64,7 +64,7 @@
       "name": "dot-globe",
       "type": "registry:component",
       "title": "Dot globe",
-      "description": "A sphere of points that turns, with the far side dimmed.",
+      "description": "A draggable 3D globe of land dots in one colour, with marker capsules and flight-path routes.",
       "files": [
         {
           "path": "components/dot-globe/dot-globe.tsx",
@@ -182,6 +182,20 @@
           "path": "components/mini-scene/mini-scene.tsx",
           "type": "registry:component",
           "target": "components/galley/mini-scene.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "liquid-button",
+      "type": "registry:component",
+      "title": "Liquid button",
+      "description": "A WebGL2 liquid glass button: clear glass refracts the backdrop at its bezel, tinted glass takes your colour, and an async action pulls a floating glass droplet into the body.",
+      "files": [
+        {
+          "path": "components/liquid-button/liquid-button.tsx",
+          "type": "registry:component",
+          "target": "components/galley/liquid-button.tsx"
         }
       ]
     },
@@ -308,76 +322,6 @@
           "path": "components/agent-shaping/agent-shaping.tsx",
           "type": "registry:component",
           "target": "components/galley/agent-shaping.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "flight-board",
-      "type": "registry:component",
-      "title": "Flight",
-      "description": "Two cities, a glowing track with the plane on it, and a live arrival countdown.",
-      "files": [
-        {
-          "path": "components/flight-board/flight-board.tsx",
-          "type": "registry:component",
-          "target": "components/galley/flight-board.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "city-line",
-      "type": "registry:component",
-      "title": "Line",
-      "description": "A lime-to-green track with the train between stops and the current stop lit.",
-      "files": [
-        {
-          "path": "components/city-line/city-line.tsx",
-          "type": "registry:component",
-          "target": "components/galley/city-line.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "sun-timeline",
-      "type": "registry:component",
-      "title": "Sunset",
-      "description": "Three sky pills from now to dusk, with the sun walking towards sunset.",
-      "files": [
-        {
-          "path": "components/sun-timeline/sun-timeline.tsx",
-          "type": "registry:component",
-          "target": "components/galley/sun-timeline.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "order-pickup",
-      "type": "registry:component",
-      "title": "Pickup",
-      "description": "A purple delivery track from store to door, the driver, and call and message buttons.",
-      "files": [
-        {
-          "path": "components/order-pickup/order-pickup.tsx",
-          "type": "registry:component",
-          "target": "components/galley/order-pickup.tsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "espresso-shot",
-      "type": "registry:component",
-      "title": "Shot",
-      "description": "An espresso timer whose bars light up orange second by second.",
-      "files": [
-        {
-          "path": "components/espresso-shot/espresso-shot.tsx",
-          "type": "registry:component",
-          "target": "components/galley/espresso-shot.tsx"
         }
       ]
     }
